@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Art Map of India</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+    .popup-content {
+      width: 230px;
+    }
+    .popup-content img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    h3 {
+      margin: 5px 0;
+    }
+    /* Interactive pointer */
+    .leaflet-interactive {
+      cursor: pointer !important;
+    }
+    .leaflet-marker-icon:hover {
+      transform: scale(1.2);
+      transition: transform 0.2s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Initialize map
+    var map = L.map('map').setView([22.5, 79], 5);
+
+    // Tile layer
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Locations with info
+    var artLocations = [
+      {
+        coords: [20.553, 75.703],
+        title: "Ajanta & Ellora Caves (Maharashtra)",
+        img: "images/ajanta.png",
+        desc: "Famous for Buddhist murals and rock-cut sculptures, depicting Jataka tales."
+      },
+      {
+        coords: [24.85, 79.92],
+        title: "Khajuraho Temples (Madhya Pradesh)",
+        img: "images/khajuraho.png",
+        desc: "Intricate temple sculptures built by the Chandela dynasty (10th–12th century)."
+      },
+      {
+        coords: [23.68, 87.68],
+        title: "Shantiniketan (West Bengal)",
+        img: "images/shantiniketan.png",
+        desc: "Center of the Bengal School of Art founded by Rabindranath Tagore."
+      },
+      {
+        coords: [23.07, 87.32],
+        title: "Bishnupur (West Bengal)",
+        img: "images/bishnupur.png",
+        desc: "Renowned for Terracotta temples, Baluchari sarees, and classical music gharana."
+      },
+      {
+        coords: [22.93, 87.25],
+        title: "Simlapal (Bankura, West Bengal)",
+        img: "images/simlapal.png",
+        desc: "Famous for terracotta craft and tribal folk art near Bishnupur heritage zone."
+      },
+      {
+        coords: [12.62, 80.19],
+        title: "Mamallapuram (Tamil Nadu)",
+        img: "images/mamallapuram.png",
+        desc: "Rock-cut temples and sculptures of Pallava dynasty. Example: Shore Temple carvings."
+      },
+      {
+        coords: [13.08, 80.27],
+        title: "Chennai (Tamil Nadu)",
+        img: "images/chennai.png",
+        desc: "Hub of Dravidian architecture and modern art centers like Kalakshetra and Cholamandal Artists' Village."
+      },
+      {
+        coords: [26.91, 75.79],
+        title: "Rajasthan (Jaipur, Udaipur)",
+        img: "images/rajasthan.png",
+        desc: "Renowned for Miniature paintings, Pichwai and Phad traditions."
+      },
+      {
+        coords: [9.94, 76.26],
+        title: "Kerala (Kochi, Guruvayur)",
+        img: "images/kerala.png",
+        desc: "Kerala mural paintings based on Hindu mythology. Example: murals at Mattancherry Palace."
+      },
+      {
+        coords: [28.61, 77.21],
+        title: "Delhi (National Museum)",
+        img: "images/delhi.png",
+        desc: "Home to Mughal miniature paintings and Indo-Persian art collections."
+      },
+      {
+        coords: [34.08, 74.79],
+        title: "Jammu & Kashmir (Srinagar)",
+        img: "images/jammu_kashmir.png",
+        desc: "Known for Kashmiri handicrafts, papier-mâché, carpet weaving, and Persian-influenced Islamic art."
+      }
+    ];
+
+    // Add markers
+    artLocations.forEach(loc => {
+      var popupContent = `
+        <div class="popup-content">
+          <h3>${loc.title}</h3>
+          <img src="${loc.img}" alt="${loc.title}">
+          <p>${loc.desc}</p>
+        </div>
+      `;
+      L.marker(loc.coords).addTo(map).bindPopup(popupContent);
+    });
+  </script>
+</body>
+</html>
